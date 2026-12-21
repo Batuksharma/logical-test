@@ -3,14 +3,13 @@ def process_tasks(tasks):
     result = []
 
     for task in tasks:
-        if task["id"] in seen_ids:
-            continue
-        seen_ids.add(task["id"])
-
         if task["completed"]:
             continue
         if not task["title"].strip():
             continue
+        if task["id"] in seen_ids:
+            continue
+        seen_ids.add(task["id"])
 
         result.append(task)
 
